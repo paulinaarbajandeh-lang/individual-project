@@ -70,7 +70,7 @@ The report uses DirectQuery to Snowflake, so it cannot be refreshed without data
 ## How to Review the Project
 1. Review the prioritisation model in [`dbt/models/intermediate/int_active_item_prioritisation.sql`](dbt/models/intermediate/int_active_item_prioritisation.sql).
 
-2. Explore the Power BI dashboards or the [exported PDF](powerbi/auctionet_dashboard.pdf) in `powerbi/`.
+2. Explore the Power BI dashboards or the exported PDF in [`powerbi/auctionet_dashboard.pdf`](powerbi/auctionet_dashboard.pdf).
 3. Refer to the Project Report for the methodology, design decisions, findings and limitations.
 
 ## Limitations
