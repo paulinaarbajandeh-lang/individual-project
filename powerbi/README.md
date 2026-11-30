@@ -48,4 +48,4 @@ semantic model as text files that can be version-controlled with git.
 1. Open `auctionet_dashboard.pbip` in Power BI Desktop.
 2. Refreshing the data requires access to the Snowflake account.
 
-An exported PDF of the dashboard is included for review without database access.
+An exported PDF of the dashboard, [`auctionet_dashboard.pdf`](auctionet_dashboard.pdf), is included for review without database access.
