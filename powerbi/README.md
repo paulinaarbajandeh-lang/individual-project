@@ -45,7 +45,7 @@ A calculated column, `Top 100 Group Label`, gives the Top 100 groups readable na
 The report is saved in Power BI Project format (`.pbip`), which stores the report and the
 semantic model as text files that can be version-controlled with git.
 
-1. Open `auctionet_dashboard.pbip` in Power BI Desktop.
+1. Download or clone the repository and open `auctionet_dashboard.pbip` in Power BI Desktop.
 2. Refreshing the data requires access to the Snowflake account.
 
 An exported PDF of the dashboard, [`auctionet_dashboard.pdf`](auctionet_dashboard.pdf), is included for review without database access.
