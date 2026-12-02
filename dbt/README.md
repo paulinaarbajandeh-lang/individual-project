@@ -24,8 +24,7 @@ Data always flows in one direction: staging → intermediate → marts. Intermed
 - `int_auctionet_items_cleaned`: converts estimates and starting bids to SEK, removes HTML tags and converts Unix timestamps.
 - `int_auctionet_bids`: unpacks the bids embedded in each item into one row per bid and removes duplicates.
 - `int_auction_houses`: keeps the latest name and location per auction house and adds the country from the seed `location_country_map`.
-- Marts: `fct_auctions`, `fct_bids`, `dim_items` and `dim_houses` read from the models above.
-
+  
 **Categories (Auctionet API)**
 - `stg_auctionet_categories` flattens the two-level category tree.
 - `dim_categories` contains main categories and subcategories with their parent IDs.
@@ -61,7 +60,7 @@ The weights and confidence thresholds are analytical assumptions, not statistica
 Tests are defined in the `.yml` file in each layer folder and run as part of every `dbt build`:
 
 - `unique` and `not_null` on primary keys, such as `item_id`, `category_id`, `company_id` and `bid_id`
-- `relationships` from `fct_auctions` and `fct_bids` to the dimension tables
+- `relationships` from `fct_active_item_prioritisation.category_id` to `dim_categories`
 - `not_null` on all score and rank columns in the prioritisation models
 - `accepted_values` on `top_100_group`
 
