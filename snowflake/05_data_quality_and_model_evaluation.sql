@@ -237,11 +237,11 @@ FROM ranked;
 -- B: more weight on engagement (60/20/20)
 -- C: more weight on historical performance (40/30/30)
 --
--- Result (snapshot 2026-11-23):
---   A vs B: 88 of 100 items shared
---   A vs C: 87 of 100 items shared
---   B vs C: 75 of 100 items shared
---   Shared with bid-count top 100: A = 27, B = 35, C = 23
+-- Result (snapshot 2026-11-30):
+--   A vs B: 82 of 100 items shared
+--   A vs C: 80 of 100 items shared
+--   B vs C: 63 of 100 items shared
+--   Shared with bid-count top 100: A = 28, B = 44, C = 19
 --
 -- The ranking is fairly stable when the weights change. More weight on
 -- engagement makes the selection more similar to the bid-count ranking,
