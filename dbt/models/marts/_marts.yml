@@ -1,42 +1,6 @@
 version: 2
 
 models:
-  - name: dim_items
-    description: "Dimension table containing the single most recently ingested record for each individual auction item."
-    columns:
-      - name: item_id
-        description: "Primary key for the item. Guaranteed unique via row-ranking logic."
-        data_tests:
-          - unique
-          - not_null
-
-      - name: title
-        description: "Name/title of the item."
-
-      - name: description
-        description: "Cleaned text description of the item (HTML tags removed)."
-
-      - name: condition
-        description: "Cleaned condition text details (HTML tags removed)."
-
-  - name: dim_houses
-    description: "Dimension table containing unique auction house company profiles."
-    columns:
-      - name: company_id
-        description: "Primary key for the auction house company."
-        data_tests:
-          - unique
-          - not_null
-
-      - name: house_name
-        description: "Name of the auction house (e.g., Hälsinglands Auktionsverk)."
-
-      - name: location
-        description: "The physical city/location of the auction house."
-
-      - name: country
-        description: "Country of the auction house, derived from the location-to-country mapping seed."
-
   - name: dim_categories
     description: "Dimension table containing Auctionet category names and their parent category hierarchy."
     columns:
@@ -54,102 +18,6 @@ models:
 
       - name: parent_category_name
         description: "Human-readable name of the parent category. Null for top-level categories."
-
-  - name: fct_auctions
-    description: "Fact table containing financial metrics, timestamps, category references, and active auction status for each item."
-    columns:
-      - name: item_id
-        description: "Foreign key linking to dim_items."
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_items')
-                field: item_id
-
-      - name: company_id
-        description: "Foreign key linking to dim_houses."
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_houses')
-                field: company_id
-
-      - name: category_id
-        description: "Foreign key linking the auction item to dim_categories."
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_categories')
-                field: category_id
-
-      - name: auction_id
-        description: "The specific identifier for the auction event."
-
-      - name: estimate
-        description: "The base estimated value of the item in its original local currency."
-
-      - name: upper_estimate
-        description: "The maximum estimated value of the item in its original local currency."
-
-      - name: starting_bid_amount
-        description: "The starting bid required to enter the auction in its original local currency."
-
-      - name: estimate_sek
-        description: "Estimated item value normalized to SEK using fixed FX rates for the analysis."
-
-      - name: starting_bid_amount_sek
-        description: "Starting bid normalized to SEK using fixed FX rates for the analysis."
-
-      - name: reserve_met
-        description: "Boolean flag representing whether the hidden reserve pricing threshold has been met."
-
-      - name: hammered
-        description: "Boolean flag representing whether the auction item has been hammered."
-
-      - name: published_at
-        description: "Timestamp when the auction item was published."
-
-      - name: ends_at
-        description: "Timestamp when the auction bidding period expires."
-
-  - name: fct_bids
-    description: "Fact table containing one row per unique bid placed on an auction item."
-    columns:
-      - name: bid_id
-        description: "Primary key for the bid."
-        data_tests:
-          - unique
-          - not_null
-
-      - name: item_id
-        description: "Foreign key linking the bid to the auction item."
-        data_tests:
-          - not_null
-          - relationships:
-              arguments:
-                to: ref('dim_items')
-                field: item_id
-
-      - name: bidder_id
-        description: "Anonymised bidder identifier within the auction context."
-
-      - name: bid_amount
-        description: "Amount of the bid in the item's original currency."
-
-      - name: reserve_met
-        description: "Boolean flag showing whether the reserve price had been met at the time of the bid."
-
-      - name: auto_bid
-        description: "Boolean flag showing whether the bid was placed automatically."
-
-      - name: bid_timestamp_epoch
-        description: "Unix timestamp representing when the bid was placed."
-
-      - name: ingested_at
-        description: "Timestamp showing when the source data was ingested."
 
   - name: fct_ended_auctions
     description: "Fact table containing one row per ended auction item with final hammer price and performance against estimate."
@@ -215,7 +83,12 @@ models:
         description: "Identifier for the auction house."
 
       - name: category_id
-        description: "Identifier for the item's category."
+        description: "Identifier for the item's category. Must exist in dim_categories."
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_categories')
+                field: category_id
 
       - name: main_category_id
         description: "Identifier for the item's main category."
